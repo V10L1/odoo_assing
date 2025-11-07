@@ -1,0 +1,15 @@
+<odoo>
+    <data noupdate="1">
+        <record id="email_template_signature_request" model="mail.template">
+            <field name="name">Notificação de Solicitação de Assinatura</field>
+            <field name="email_from">${(object.create_uid.email_formatted or '')|safe}</field>
+            <field name="subject">Solicitação de assinatura de documento: ${object.name}</field>
+            <field name="model_id" ref="model_document_signature_request"/>
+            <field name="body_html"><![CDATA[
+                <p>Olá,</p>
+                <p>Você foi solicitado a assinar o documento: <strong>${object.name}</strong>.</p>
+                <p>Por favor, acesse o Odoo para revisar e assinar.</p>
+            ]]></field>
+        </record>
+    </data>
+</odoo>
